@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Mega-Sena
+Name[pt_BR]=Mega-Sena
+Comment=Consults Mega-Sena results and checks seven editable games
+Comment[pt_BR]=Consulta o resultado da Mega-Sena e confere sete jogos editáveis
+Exec=megasena %f
+Icon=megasena
+Terminal=false
+Categories=Utility;
+StartupWMClass=megasena
