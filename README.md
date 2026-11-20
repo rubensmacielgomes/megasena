@@ -26,7 +26,17 @@ cd ~/Work/megasena
 ./build/megasena
 ```
 
-Para abrir pelo launcher, instale o pacote:
+Para abrir pelo launcher (`Super+Space`), instale para o usuário atual, sem
+precisar de root:
+
+```bash
+./bin/install-user
+```
+
+O script copia o binário para `~/.local/bin`, o `.desktop` para
+`~/.local/share/applications` e o ícone para
+`~/.local/share/icons/hicolor/scalable/apps`. Com senha de root, também é
+possível instalar o pacote sistêmico:
 
 ```bash
 ./bin/install

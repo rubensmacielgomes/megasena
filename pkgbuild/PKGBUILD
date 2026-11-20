@@ -1,7 +1,7 @@
 pkgname=megasena
 pkgver=0.1.0
 pkgrel=1
-pkgdesc='Consults Mega-Sena results and checks seven editable games'
+pkgdesc='Consults Mega-Sena results and checks your editable games'
 arch=('x86_64' 'aarch64')
 license=('MIT')
 depends=('qt6-base' 'qt6-declarative' 'qt6-wayland')
