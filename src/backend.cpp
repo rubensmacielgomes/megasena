@@ -76,10 +76,6 @@ QString Backend::validarDezenas(const QString &texto) {
     return {};
 }
 
-QString Backend::dezenasTexto() const {
-    return m_dezenas.join(u' ');
-}
-
 void Backend::carregarJogos() {
     m_apostas = jogosPadrao();
     QFile arquivo(m_stateFile);

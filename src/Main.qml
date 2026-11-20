@@ -176,9 +176,9 @@ ApplicationWindow {
                                 Repeater {
                                     model: backend.dezenas
                                     Rectangle {
-                                        width: 44
-                                        height: 44
-                                        radius: 22
+                                        width: 48.4
+                                        height: 48.4
+                                        radius: 24.2
                                         color: theme.accent
                                         border.color: theme.accentForeground
                                         border.width: 1
@@ -186,16 +186,11 @@ ApplicationWindow {
                                             anchors.centerIn: parent
                                             text: modelData
                                             color: theme.accentForeground
+                                            font.pixelSize: 16
                                             font.bold: true
                                         }
                                     }
                                 }
-                            }
-                            Label {
-                                text: backend.dezenasTexto
-                                font.pixelSize: 16
-                                font.bold: true
-                                Layout.fillWidth: true
                             }
                             Label { text: qsTr("Prizes"); font.bold: true }
                             Repeater {

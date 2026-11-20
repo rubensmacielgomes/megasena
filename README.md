@@ -49,7 +49,7 @@ possível instalar o pacote sistêmico:
 | Consultar resultado | Busca o resultado e atualiza a conferência       |
 | Salvar jogos        | Valida e grava todas as apostas de forma atômica |
 | Restaurar padrão    | Volta aos 7 jogos originais (confirmação)        |
-| Dezenas sorteadas   | Bolas e linha textual com as 6 dezenas           |
+| Dezenas sorteadas   | Bolas 10% maiores com as 6 dezenas               |
 | Seus jogos          | Linhas editáveis com os acertos de cada aposta   |
 | Adicionar jogo      | Cria uma nova aposta em branco                   |
 | Remover jogo        | Exclui uma aposta (confirmação)                  |
