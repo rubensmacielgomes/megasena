@@ -55,6 +55,41 @@ private slots:
         QVERIFY(backend.jogosAlterados());
     }
 
+    void adicionaERemoveJogo()
+    {
+        QTemporaryDir dir;
+        const QString arquivo = dir.filePath("jogos.json");
+        Backend backend(arquivo);
+        QCOMPARE(backend.quantidadeJogos(), 7);
+        const int indice = backend.adicionarJogo();
+        QCOMPARE(indice, 7);
+        QCOMPARE(backend.quantidadeJogos(), 8);
+        backend.setJogo(indice, "01 02 03 04 05 06");
+        backend.salvarJogos();
+
+        Backend reaberta(arquivo);
+        QCOMPARE(reaberta.quantidadeJogos(), 8);
+        QCOMPARE(reaberta.dezenasDoJogo(7), QString("01 02 03 04 05 06"));
+        reaberta.removerJogo(7);
+        QCOMPARE(reaberta.quantidadeJogos(), 7);
+        reaberta.removerJogo(0);
+        QCOMPARE(reaberta.quantidadeJogos(), 6);
+    }
+
+    void salvaListaVazia()
+    {
+        QTemporaryDir dir;
+        const QString arquivo = dir.filePath("jogos.json");
+        Backend backend(arquivo);
+        while (backend.quantidadeJogos() > 0)
+            backend.removerJogo(0);
+        backend.salvarJogos();
+
+        Backend reaberta(arquivo);
+        QCOMPARE(reaberta.quantidadeJogos(), 0);
+        QVERIFY(reaberta.estadoJson().value("jogos").toArray().isEmpty());
+    }
+
     void confereAcertos()
     {
         QTemporaryDir dir;

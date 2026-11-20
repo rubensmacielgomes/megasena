@@ -16,6 +16,8 @@ class Backend : public QObject {
     Q_PROPERTY(QString dataApuracao READ dataApuracao NOTIFY resultadoChanged)
     Q_PROPERTY(QString tipoJogo READ tipoJogo NOTIFY resultadoChanged)
     Q_PROPERTY(QStringList dezenas READ dezenas NOTIFY resultadoChanged)
+    Q_PROPERTY(QString dezenasTexto READ dezenasTexto NOTIFY resultadoChanged)
+    Q_PROPERTY(int quantidadeJogos READ quantidadeJogos NOTIFY jogosChanged)
     Q_PROPERTY(QVariantList jogos READ jogos NOTIFY jogosChanged)
     Q_PROPERTY(QVariantList rateios READ rateios NOTIFY resultadoChanged)
     Q_PROPERTY(QString proximoPremio READ proximoPremio NOTIFY resultadoChanged)
@@ -31,6 +33,8 @@ public:
     QString dataApuracao() const { return m_dataApuracao; }
     QString tipoJogo() const { return m_tipoJogo; }
     QStringList dezenas() const { return m_dezenas; }
+    QString dezenasTexto() const;
+    int quantidadeJogos() const { return m_apostas.size(); }
     QVariantList jogos() const { return m_jogos; }
     QVariantList rateios() const { return m_rateios; }
     QString proximoPremio() const { return m_proximoPremio; }
@@ -46,6 +50,8 @@ public:
     Q_INVOKABLE QString validarJogo(int indice) const;
     Q_INVOKABLE void salvarJogos();
     Q_INVOKABLE void restaurarJogosPadrao();
+    Q_INVOKABLE int adicionarJogo();
+    Q_INVOKABLE void removerJogo(int indice);
 
     // Public so the headless CLI and the tests can use them without a window.
     void aplicarResultado(const QJsonObject &dados);

@@ -1,9 +1,9 @@
 # Mega-Sena — app gráfico
 
-![Tela do app megasena com o resultado e os sete jogos](screenshot.png)
+![Tela do app megasena com o resultado e os jogos](screenshot.png)
 
 App desktop nativo do Omarchy que consulta o resultado da Mega-Sena na API da
-Caixa e confere sete jogos editáveis. É a versão gráfica do script
+Caixa e confere jogos editáveis. É a versão gráfica do script
 `~/Documents/AREA_51/Loterias/megasena.py`.
 
 ## O que o app faz
@@ -11,10 +11,10 @@ Caixa e confere sete jogos editáveis. É a versão gráfica do script
 - Consulta `https://servicebus2.caixa.gov.br/portaldeloterias/api/megasena`.
 - Mostra concurso, data, dezenas sorteadas, rateios de 6, 5 e 4 acertos e o
   prêmio estimado para o próximo concurso.
-- Compara cada uma das 7 apostas com as dezenas sorteadas e mostra quantos
-  acertos houve e quais dezenas foram acertadas.
-- Permite editar as dezenas dos 7 jogos, salvar em
-  `~/.local/state/megasena/jogos.json` e restaurar os valores originais.
+- Começa com os 7 jogos do script original e compara cada aposta com as dezenas
+  sorteadas, mostrando a quantidade e quais dezenas foram acertadas.
+- Permite editar as dezenas, adicionar novos jogos e remover os que não quiser.
+- Salva em `~/.local/state/megasena/jogos.json` e restaura os valores originais.
 - Segue o tema do Omarchy (acento e arredondamento) e o idioma escolhido no
   Setup > Language.
 
@@ -34,14 +34,16 @@ Para abrir pelo launcher, instale o pacote:
 
 ## Interface
 
-| Elemento            | Função                                       |
-| ------------------- | -------------------------------------------- |
-| Consultar resultado | Busca o resultado e atualiza a conferência   |
-| Salvar jogos        | Valida e grava as 7 apostas de forma atômica |
-| Restaurar padrão    | Volta aos jogos originais (pede confirmação) |
-| Dezenas sorteadas   | Bolas com o acento atual do tema             |
-| Seus jogos          | Sete linhas editáveis com acertos por aposta |
-| Ajuda               | Abre o overlay com os atalhos                |
+| Elemento            | Função                                           |
+| ------------------- | ------------------------------------------------ |
+| Consultar resultado | Busca o resultado e atualiza a conferência       |
+| Salvar jogos        | Valida e grava todas as apostas de forma atômica |
+| Restaurar padrão    | Volta aos 7 jogos originais (confirmação)        |
+| Dezenas sorteadas   | Bolas e linha textual com as 6 dezenas           |
+| Seus jogos          | Linhas editáveis com os acertos de cada aposta   |
+| Adicionar jogo      | Cria uma nova aposta em branco                   |
+| Remover jogo        | Exclui uma aposta (confirmação)                  |
+| Ajuda               | Abre o overlay com os atalhos                    |
 
 ## Atalhos
 
@@ -68,7 +70,9 @@ Para abrir pelo launcher, instale o pacote:
 
 O C++ cuida de tudo que pode falhar (rede, arquivo, parsing) e expõe estados
 como `Q_PROPERTY` e ações como `Q_INVOKABLE`. O QML só desenha a janela e
-encaminha as interações.
+encaminha as interações. O número de jogos é dinâmico: o QML usa
+`backend.quantidadeJogos` como modelo do `Repeater`, e o backend grava quantas
+apostas existirem.
 
 ## Comandos headless
 
@@ -92,12 +96,14 @@ apostas atuais; `skill install` instala uma skill curta em
 ./bin/test
 ```
 
-Os testes cobrem normalização e validação das dezenas, contagem de acertos,
-persistência, restauração, tema, arredondamento e traduções.
+Os 16 testes cobrem normalização e validação das dezenas, contagem de acertos,
+adição/remoção de jogos, lista vazia, persistência, restauração, tema,
+arredondamento e traduções.
 
 ## Configuração
 
-- **Jogos:** edite na janela e clique em *Salvar jogos*. O arquivo fica em
+- **Jogos:** edite na janela e clique em *Salvar jogos*. Use *Adicionar jogo*
+  para criar novas apostas e o `×` de cada linha para remover. O arquivo fica em
   `~/.local/state/megasena/jogos.json` e é gravado com `QSaveFile`.
 - **Idioma:** o app lê `~/.config/omarchy/language` e reage a mudanças sem
   reiniciar. Sem Omarchy, usa inglês.

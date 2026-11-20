@@ -45,5 +45,9 @@
   "?: show/hide this help": "?: mostrar/ocultar esta ajuda",
   "Q: quit": "Q: sair",
   "Ctrl+Z / Ctrl+Shift+Z: undo and redo": "Ctrl+Z / Ctrl+Shift+Z: desfazer e refazer",
-  "Help": "Ajuda"
+  "Help": "Ajuda",
+  "Add game": "Adicionar jogo",
+  "Remove game": "Remover jogo",
+  "Remove game %1?": "Remover o jogo %1?",
+  "No games yet.": "Nenhum jogo ainda."
 }

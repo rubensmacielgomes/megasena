@@ -76,13 +76,17 @@ QString Backend::validarDezenas(const QString &texto) {
     return {};
 }
 
+QString Backend::dezenasTexto() const {
+    return m_dezenas.join(u' ');
+}
+
 void Backend::carregarJogos() {
     m_apostas = jogosPadrao();
     QFile arquivo(m_stateFile);
     if (!arquivo.open(QIODevice::ReadOnly))
         return;
     const QJsonDocument doc = QJsonDocument::fromJson(arquivo.readAll());
-    if (!doc.isArray() || doc.array().size() != m_apostas.size())
+    if (!doc.isArray())
         return;
     QList<QStringList> carregados;
     for (const auto &linhaValor : doc.array()) {
@@ -262,6 +266,23 @@ void Backend::restaurarJogosPadrao() {
     emit jogosAlteradosChanged();
     atualizarJogos();
     setStatus(tr("Games restored. Save to confirm."));
+}
+
+int Backend::adicionarJogo() {
+    m_apostas.append(QStringList());
+    m_jogosAlterados = true;
+    emit jogosAlteradosChanged();
+    atualizarJogos();
+    return m_apostas.size() - 1;
+}
+
+void Backend::removerJogo(int indice) {
+    if (indice < 0 || indice >= m_apostas.size())
+        return;
+    m_apostas.removeAt(indice);
+    m_jogosAlterados = true;
+    emit jogosAlteradosChanged();
+    atualizarJogos();
 }
 
 QJsonObject Backend::resultadoJson() const {

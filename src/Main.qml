@@ -24,6 +24,11 @@ ApplicationWindow {
 
     Component.onCompleted: win.carregando = false
 
+    Connections {
+        target: backend
+        function onJogosAlteradosChanged() { win.dirty = backend.jogosAlterados; }
+    }
+
     onClosing: function close(event) {
         if (win.dirty && !win.forcarSaida) {
             event.accepted = false;
@@ -32,13 +37,13 @@ ApplicationWindow {
     }
 
     function salvar() {
-        for (let i = 0; i < 7; ++i) {
+        for (let i = 0; i < backend.quantidadeJogos; ++i) {
             const linha = jogosRepeater.itemAt(i);
             if (linha)
                 linha.commitar();
         }
         const erros = [];
-        for (let i = 0; i < 7; ++i) {
+        for (let i = 0; i < backend.quantidadeJogos; ++i) {
             const erro = backend.validarJogo(i);
             if (erro !== "")
                 erros.push(qsTr("Game %1").arg(i + 1) + ": " + erro);
@@ -151,6 +156,7 @@ ApplicationWindow {
                         padding: 18
                         background: Rectangle { color: "#18181b"; radius: theme.radius }
                         ColumnLayout {
+                            width: parent.width
                             spacing: 10
                             RowLayout {
                                 Layout.fillWidth: true
@@ -164,7 +170,8 @@ ApplicationWindow {
                             }
                             Label { text: qsTr("Date: %1").arg(backend.dataApuracao) }
                             Label { text: qsTr("Drawn numbers"); font.bold: true }
-                            Row {
+                            Flow {
+                                Layout.fillWidth: true
                                 spacing: 8
                                 Repeater {
                                     model: backend.dezenas
@@ -173,6 +180,8 @@ ApplicationWindow {
                                         height: 44
                                         radius: 22
                                         color: theme.accent
+                                        border.color: theme.accentForeground
+                                        border.width: 1
                                         Label {
                                             anchors.centerIn: parent
                                             text: modelData
@@ -181,6 +190,12 @@ ApplicationWindow {
                                         }
                                     }
                                 }
+                            }
+                            Label {
+                                text: backend.dezenasTexto
+                                font.pixelSize: 16
+                                font.bold: true
+                                Layout.fillWidth: true
                             }
                             Label { text: qsTr("Prizes"); font.bold: true }
                             Repeater {
@@ -207,17 +222,24 @@ ApplicationWindow {
                         padding: 18
                         background: Rectangle { color: "#18181b"; radius: theme.radius }
                         ColumnLayout {
+                            width: parent.width
                             spacing: 12
                             Label {
                                 text: qsTr("Your games")
                                 font.pixelSize: 18
                                 font.bold: true
                             }
+                            Label {
+                                text: qsTr("No games yet.")
+                                visible: backend.quantidadeJogos === 0
+                                color: "#aaaaaa"
+                            }
                             Repeater {
                                 id: jogosRepeater
-                                model: 7
+                                model: backend.quantidadeJogos
                                 RowLayout {
                                     property int indice: modelData
+                                    Layout.fillWidth: true
 
                                     function commitar() {
                                         backend.setJogo(indice, campo.text);
@@ -247,7 +269,21 @@ ApplicationWindow {
                                         Layout.preferredWidth: 230
                                         wrapMode: Label.Wrap
                                     }
+                                    ToolButton {
+                                        text: "×"
+                                        ToolTip.visible: hovered
+                                        ToolTip.text: qsTr("Remove game")
+                                        onClicked: {
+                                            confirmRemove.indice = modelData;
+                                            confirmRemove.open();
+                                        }
+                                    }
                                 }
+                            }
+                            Button {
+                                text: qsTr("Add game")
+                                Layout.alignment: Qt.AlignLeft
+                                onClicked: backend.adicionarJogo()
                             }
                         }
                     }
@@ -304,6 +340,18 @@ ApplicationWindow {
             wrapMode: Label.Wrap
         }
         onAccepted: backend.restaurarJogosPadrao()
+    }
+
+    Dialog {
+        id: confirmRemove
+        property int indice: -1
+        title: qsTr("Remove game")
+        standardButtons: Dialog.Cancel | Dialog.Ok
+        Label {
+            text: qsTr("Remove game %1?").arg(confirmRemove.indice + 1)
+            wrapMode: Label.Wrap
+        }
+        onAccepted: backend.removerJogo(confirmRemove.indice)
     }
 
     Dialog {
